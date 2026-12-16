@@ -4856,7 +4856,7 @@
       });
     }
 
-    const presets = [{"name":"姜添 · 是我做了白日梦","id":"p6795851071","url":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ea/bc/ce/eabcce36-86e1-56b2-31cb-a1f04fcd1206/mzaf_17075216757074467502.plus.aac.p.m4a","link":"https://music.apple.com/us/album/%E6%98%AF%E6%88%91%E5%81%9A%E4%BA%86%E7%99%BD%E6%97%A5%E6%A2%A6/6795850722?i=6795851071&uo=4"},{"name":"姜添 · 观花赏月","id":"p6842765358","url":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/51/19/ca/5119ca27-b247-9d9e-908c-29b707383fa2/mzaf_7597611136809482421.plus.aac.p.m4a","link":"https://music.apple.com/us/album/%E8%A7%82%E8%8A%B1%E8%B5%8F%E6%9C%88/6842765354?i=6842765358&uo=4"},{"name":"姜添 · 西厢寻他 (春风化雨版)","id":"p6786612770","url":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/9e/8b/e9/9e8be9d4-9bd0-f3c0-5fc4-baea9d0827cb/mzaf_2565884897357218374.plus.aac.p.m4a","link":"https://music.apple.com/us/album/%E8%A5%BF%E5%8E%A2%E5%AF%BB%E4%BB%96-%E6%98%A5%E9%A3%8E%E5%8C%96%E9%9B%A8%E7%89%88/6786612767?i=6786612770&uo=4"}];
+    const presets = [{"name":"姜添 · 是我做了白日梦","id":"p6795851071","url":"dream.mp3"},{"name":"姜添 · 观花赏月","id":"p6842765358","url":"moon.mp3"},{"name":"姜添 · 西厢寻他 (春风化雨版)","id":"p6786612770","url":"spring.mp3"}];
     const tracks = new Map(presets.map(t=>[t.id,t]));
     const choices = document.getElementById('music-list');
     const keyMusic='tree_playlist_v2'+STORAGE_SCOPE;
@@ -4925,10 +4925,9 @@
         b.textContent=t.name;b.title=t.name;
         b.onclick=()=>selectTrack(t.id);
         row.append(b);
-        const extra=document.createElement(t.url?'a':'button');
+        const extra=document.createElement('button');
         if(t.url){
-          extra.textContent='试听 ↗';extra.href=t.link;extra.target='_blank';extra.rel='noopener noreferrer';
-          extra.title='在 Apple Music 打开';
+          extra.textContent='完整版';extra.title='播放'+t.name;extra.style.color='#fde68a';extra.onclick=()=>selectTrack(t.id);
         } else {
           extra.textContent='删除';extra.setAttribute('aria-label','删除 '+t.name);
           extra.onclick=e=>{
@@ -5002,7 +5001,7 @@
       const track=tracks.get(musicState.source);
       const label=document.getElementById('music-track-name');
       label.classList.toggle('hidden',!track);
-      label.textContent=track?(track.url?'Apple Music 试听 · ':'当前曲目 · ')+track.name:'';
+      label.textContent=track?(track.url?'完整版 · ':'当前曲目 · ')+track.name:'';
     }
 
 
@@ -5039,7 +5038,7 @@
           musicState.playing = true;
           syncMusicUI();
         }).catch(() => {
-          if(token===serial)showToast(tracks.get(musicState.source)?.url?'试听暂时不可用，请检查网络或上传本地音乐':'音频未能播放，请尝试 MP3 / WAV');
+          if(token===serial)showToast(tracks.get(musicState.source)?.url?'暂时无法播放，请检查网络后重试':'音频未能播放，请尝试 MP3 / WAV');
         });
       } else {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
